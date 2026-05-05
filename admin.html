@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>PRODBYRES — Админ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <header class="admin-header">
+      <h1>PRODBYRES · ADMIN</h1>
+      <div>
+        <button type="button" class="btn btn--ghost" id="logoutBtn" hidden>Выйти</button>
+        <a class="btn btn--ghost" href="index.html" style="margin-left:0.5rem">На сайт</a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div id="authPanel">
+        <div class="auth-card">
+          <h2>Вход</h2>
+          <p class="hint" style="margin-top:-0.5rem;margin-bottom:1rem">
+            Тот же email, что в политиках RLS в <code>sql/schema.sql</code>. Пользователь создаётся в Supabase → Authentication.
+          </p>
+          <form id="loginForm">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="password">Пароль</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn--primary">Войти</button>
+            <p class="msg error" id="authMsg" hidden></p>
+          </form>
+        </div>
+      </div>
+
+      <div id="appPanel" hidden>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" data-tab="settings">Сайт + услуга</button>
+          <button type="button" class="tab" data-tab="projects">Проекты</button>
+          <button type="button" class="tab" data-tab="clients">Клиенты</button>
+        </div>
+
+        <section class="panel is-visible" data-panel="settings">
+          <h2>Герой, контакт и одна услуга</h2>
+          <p class="hint" style="margin-top:-0.25rem;margin-bottom:1rem">
+            Загрузки идут в bucket <code>media</code> (скрипт <code>sql/schema.sql</code>). После загрузки URL подставится в поле — можно сохранить.
+          </p>
+          <form id="settingsForm">
+            <div class="field">
+              <label for="hero_title">Заголовок</label>
+              <input id="hero_title" name="hero_title" />
+            </div>
+            <div class="field">
+              <label for="hero_subtitle">Подзаголовок</label>
+              <input id="hero_subtitle" name="hero_subtitle" />
+            </div>
+            <div class="field">
+              <label for="hero_description">Описание</label>
+              <textarea id="hero_description" name="hero_description"></textarea>
+            </div>
+            <div class="field">
+              <label for="hero_media_url">URL медиа героя (или загрузи файл ниже)</label>
+              <input id="hero_media_url" name="hero_media_url" placeholder="появится после upload" />
+            </div>
+            <div class="field">
+              <label for="hero_file">Файл героя (jpg, png, webp, mp4…)</label>
+              <input id="hero_file" name="hero_file" type="file" accept="image/*,video/*" />
+            </div>
+            <div class="field">
+              <label for="hero_media_type">Тип</label>
+              <select id="hero_media_type" name="hero_media_type">
+                <option value="image">image</option>
+                <option value="video">video</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contact_email">Email для кнопок</label>
+              <input id="contact_email" name="contact_email" type="email" />
+            </div>
+            <div class="divider" style="margin:1.25rem 0;height:1px;background:var(--border)"></div>
+            <h3 style="margin:0 0 0.75rem;font-size:0.95rem">Услуга и цена (один блок на сайте)</h3>
+            <div class="field">
+              <label for="service_title">Название услуги</label>
+              <input id="service_title" name="service_title" placeholder="Превью и монтаж видео (длинный формат)" />
+            </div>
+            <div class="field">
+              <label for="service_price_label">Цена (строка)</label>
+              <input id="service_price_label" name="service_price_label" placeholder="Договорная" />
+            </div>
+            <div class="field">
+              <label for="service_description">Описание</label>
+              <textarea id="service_description" name="service_description" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="service_features">Пункты списка (каждый с новой строки)</label>
+              <textarea id="service_features" name="service_features" rows="4"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn--primary">Сохранить</button>
+            </div>
+            <p class="msg" id="settingsMsg" hidden></p>
+          </form>
+        </section>
+
+        <section class="panel" data-panel="projects">
+          <h2>Проекты</h2>
+          <form id="projectForm">
+            <input type="hidden" id="project_id" name="id" />
+            <div class="field">
+              <label for="p_title">Название</label>
+              <input id="p_title" name="title" required />
+            </div>
+            <div class="field">
+              <label for="p_subtitle">Подзаголовок</label>
+              <input id="p_subtitle" name="subtitle" />
+            </div>
+            <div class="field">
+              <label for="p_image_url">URL обложки (или файл ниже)</label>
+              <input id="p_image_url" name="image_url" />
+            </div>
+            <div class="field">
+              <label for="p_image_file">Загрузить обложку</label>
+              <input id="p_image_file" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label for="p_video_url">URL видео (YouTube/Vimeo/прямая ссылка)</label>
+              <input id="p_video_url" name="video_url" />
+            </div>
+            <div class="field">
+              <label for="p_category">Категория</label>
+              <input id="p_category" name="category" placeholder="Монтаж" />
+            </div>
+            <div class="field">
+              <label for="p_client">Клиент</label>
+              <input id="p_client" name="client_name" />
+            </div>
+            <div class="field">
+              <label for="p_grid">Размер в сетке</label>
+              <select id="p_grid" name="grid_span">
+                <option value="1x1">1×1</option>
+                <option value="2x1">2×1 широкий</option>
+                <option value="1x2">1×2 высокий</option>
+                <option value="2x2">2×2 крупный</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p_tag">Бейдж (NEW / 2025)</label>
+              <input id="p_tag" name="tag_label" />
+            </div>
+            <div class="field">
+              <label for="p_order">Порядок (число)</label>
+              <input id="p_order" name="sort_order" type="number" value="0" />
+            </div>
+            <div class="field">
+              <label><input type="checkbox" id="p_featured" name="is_featured" /> Featured</label>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn--primary" id="projectSubmit">Добавить / обновить</button>
+              <button type="button" class="btn btn--ghost" id="projectReset">Сброс</button>
+            </div>
+            <p class="msg" id="projectMsg" hidden></p>
+          </form>
+          <div class="divider"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Название</th>
+                  <th>Кат.</th>
+                  <th>Сетка</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="projectsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="clients">
+          <h2>Клиенты</h2>
+          <form id="clientForm">
+            <input type="hidden" id="client_id" name="id" />
+            <div class="field">
+              <label for="c_name">Имя</label>
+              <input id="c_name" name="name" required />
+            </div>
+            <div class="field">
+              <label for="c_sub">Подпись</label>
+              <input id="c_sub" name="subtitle" placeholder="Identity / Launch" />
+            </div>
+            <div class="field">
+              <label for="c_logo">URL лого (или файл ниже)</label>
+              <input id="c_logo" name="logo_url" />
+            </div>
+            <div class="field">
+              <label for="c_logo_file">Загрузить лого</label>
+              <input id="c_logo_file" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label for="c_order">Порядок</label>
+              <input id="c_order" name="sort_order" type="number" value="0" />
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn--primary" id="clientSubmit">Добавить / обновить</button>
+              <button type="button" class="btn btn--ghost" id="clientReset">Сброс</button>
+            </div>
+            <p class="msg" id="clientMsg" hidden></p>
+          </form>
+          <div class="divider"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Имя</th>
+                  <th>Подпись</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="clientsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

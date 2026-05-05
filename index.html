@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="PRODBYRES — дизайн и монтаж видео." />
+    <meta name="theme-color" content="#000000" />
+    <title>PRODBYRES</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="ios-app">
+      <div class="demo-banner" data-demo-banner hidden>
+        Локально: подключи Supabase в <code>js/config.js</code> и выполни <code>sql/schema.sql</code> — тогда загрузки из админки попадут в Storage.
+      </div>
+
+      <header class="ios-nav">
+        <a class="ios-nav__brand" href="index.html">
+          <span class="ios-nav__mark" aria-hidden="true">✦</span>
+          PRODBYRES
+        </a>
+        <nav class="ios-nav__links" aria-label="Разделы">
+          <a class="ios-nav__link is-active" href="index.html">Главная</a>
+          <a class="ios-nav__link" href="work.html">Работы</a>
+          <a class="ios-nav__link" href="#pricing">Прайс</a>
+          <a class="ios-nav__link" href="#contact">Контакт</a>
+        </nav>
+        <a class="ios-nav__mail" href="mailto:" data-hire-mail>Написать</a>
+      </header>
+
+      <main class="ios-main">
+        <section id="top" class="ios-hero" aria-label="Главный экран">
+          <div class="ios-hero__media" data-hero-media>
+            <div class="ios-hero__media-empty" data-hero-fallback hidden>
+              <span>Медиа из админки</span>
+            </div>
+          </div>
+          <div class="ios-hero__overlay"></div>
+          <div class="ios-hero__content">
+            <p class="ios-eyebrow">Design · Edit · Motion</p>
+            <h1 class="ios-large-title" data-hero-title>PRODBYRES</h1>
+            <p class="ios-subhead" data-hero-subtitle></p>
+            <p class="ios-body" data-hero-desc></p>
+            <div class="ios-hero__actions">
+              <a class="ios-btn ios-btn--filled" href="work.html">Все работы</a>
+              <a class="ios-btn ios-btn--plain" href="mailto:" data-hire-mail>Написать</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="clients" class="ios-section" aria-labelledby="clients-title">
+          <h2 id="clients-title" class="ios-section-title">С кем работал</h2>
+          <p class="ios-section-caption">Бренды и авторы — логотипы и обложки подгружаешь ты сам в админке.</p>
+          <div class="clients-grid" data-clients-section></div>
+        </section>
+
+        <section class="ios-section" aria-labelledby="feat-title">
+          <div class="ios-section-header">
+            <h2 id="feat-title" class="ios-section-title">Избранное</h2>
+            <a class="ios-chevron-link" href="work.html">Все работы</a>
+          </div>
+          <div class="featured-scroller" data-featured-scroll></div>
+          <p class="ios-empty-featured" data-featured-empty hidden>Отметь избранные проекты в админке — они появятся здесь.</p>
+        </section>
+
+        <section id="pricing" class="ios-section" aria-labelledby="price-title">
+          <h2 id="price-title" class="ios-section-title">Услуга и цена</h2>
+          <div data-pricing></div>
+        </section>
+
+        <footer id="contact" class="ios-footer">
+          <p class="ios-footer__text">
+            <span data-footer-contact>Связь — через почту в админке.</span>
+          </p>
+          <p class="ios-footer__meta">© <span data-year></span> PRODBYRES · <a href="admin.html">Admin</a></p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/demo-data.js"></script>
+    <script src="js/supabase-loader.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

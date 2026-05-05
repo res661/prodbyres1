@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="PRODBYRES — работы: монтаж и дизайн." />
+    <meta name="theme-color" content="#000000" />
+    <title>Работы — PRODBYRES</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="works">
+    <div class="ios-app">
+      <div class="demo-banner" data-demo-banner hidden>
+        Локально: подключи Supabase в <code>js/config.js</code>.
+      </div>
+
+      <header class="ios-nav">
+        <a class="ios-nav__brand" href="index.html">
+          <span class="ios-nav__mark" aria-hidden="true">✦</span>
+          PRODBYRES
+        </a>
+        <nav class="ios-nav__links" aria-label="Разделы">
+          <a class="ios-nav__link" href="index.html">Главная</a>
+          <a class="ios-nav__link is-active" href="work.html">Работы</a>
+          <a class="ios-nav__link" href="index.html#pricing">Прайс</a>
+          <a class="ios-nav__link" href="index.html#contact">Контакт</a>
+        </nav>
+        <a class="ios-nav__mail" href="mailto:" data-hire-mail>Написать</a>
+      </header>
+
+      <main class="ios-main ios-main--work">
+        <header class="work-page-head">
+          <h1 class="ios-large-title ios-large-title--page">Работы</h1>
+          <p class="ios-body">Фильтр по категории. Превью — только то, что загружено в админке.</p>
+        </header>
+        <div class="filter-bar" data-filter-bar></div>
+        <div class="portfolio-grid" data-portfolio-grid></div>
+
+        <footer class="ios-footer">
+          <p class="ios-footer__meta">© <span data-year></span> PRODBYRES · <a href="index.html">На главную</a></p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/demo-data.js"></script>
+    <script src="js/supabase-loader.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
